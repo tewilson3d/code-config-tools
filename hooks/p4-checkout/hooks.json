@@ -1,0 +1,31 @@
+{
+  "description": "Checks a Perforce file out with p4 edit before Claude Code changes it, and opens each new file with p4 add. Uses this computer's own p4 login and never submits.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/p4-checkout/p4-checkout.js\"",
+            "timeout": 20,
+            "statusMessage": "Perforce checkout"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/p4-checkout/p4-checkout.js\"",
+            "timeout": 20,
+            "statusMessage": "Perforce add"
+          }
+        ]
+      }
+    ]
+  }
+}
